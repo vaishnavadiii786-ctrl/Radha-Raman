@@ -5,7 +5,18 @@
   <meta name="google-site-verification" content="-b8IibvncSSQq3tkvGGkV2yt7K_EeFU9ugENXJqBv4I" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>Shri Radha Raman Juu • Nitya Shringar Darshan & Vrindavan</title>
-  <meta name="description" content="Shri Radha Raman Lal Juu ke Nitya Shringar Darshan, Aarti Timings, 108 Naam Jap Mala, Digital Haziri, Katha aur Vrindavan Guide. Devotee-run platform (@radha_raman_juu.darshan)." />
+  <meta name="description" content="Shri Radha Raman Lal Juu ke Nitya Shringar Darshan, Live Reels & Shorts, Aarti Timings, Upcoming Utsav, 108 Naam Jap Mala aur Digital Haziri (@radha_raman_juu.darshan)." />
+
+  <!-- Open Graph / WhatsApp / Instagram Rich Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shri Radha Raman Juu • Nitya Shringar Darshan" />
+  <meta property="og:description" content="Vrindavan Dham ke Nitya Darshan, Aarti Timings, Reels & Shorts, 108 Naam Jap Mala aur Digital Haziri." />
+  <meta property="og:image" content="logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shri Radha Raman Juu • Nitya Darshan" />
+  <meta name="twitter:description" content="Daily Shringar Darshan, Live Reels & Shorts, Aarti Timings & Bhakti Wall." />
+  <meta name="twitter:image" content="logo.jpg" />
+
   <meta name="theme-color" content="#D97706" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -39,7 +50,7 @@
                  radial-gradient(circle at 50% 85%, #FDE68A 0%, transparent 52%),
                  linear-gradient(135deg, #FFFBF2 0%, #FFF3DC 100%);
       --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-strong: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.86);
       --glass-border: rgba(255, 255, 255, 0.78);
       --glass-shadow: 0 10px 30px rgba(180, 83, 9, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --text-main: #1F1712;
@@ -73,7 +84,7 @@
                  radial-gradient(circle at 50% 88%, #C7D2FE 0%, transparent 52%),
                  linear-gradient(135deg, #F0F9FF 0%, #ECFEFF 100%);
       --glass-bg: rgba(255, 255, 255, 0.60);
-      --glass-strong: rgba(255, 255, 255, 0.82);
+      --glass-strong: rgba(255, 255, 255, 0.84);
       --glass-border: rgba(255, 255, 255, 0.80);
       --glass-shadow: 0 10px 30px rgba(15, 76, 129, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --text-main: #0C2239;
@@ -90,7 +101,7 @@
                  radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.16) 0%, transparent 52%),
                  linear-gradient(135deg, #090D16 0%, #111827 100%);
       --glass-bg: rgba(24, 32, 48, 0.64);
-      --glass-strong: rgba(20, 27, 42, 0.88);
+      --glass-strong: rgba(20, 27, 42, 0.90);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --text-main: #F8FAFC;
@@ -141,6 +152,7 @@
 
     .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 14px; }
 
+    /* HEADER */
     header {
       position: sticky;
       top: max(10px, env(safe-area-inset-top));
@@ -168,7 +180,7 @@
     .brand-text span { font-size: 0.68rem; color: var(--text-muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .nav-links { display: none; align-items: center; gap: 4px; }
-    .nav-links a { text-decoration: none; color: var(--text-main); font-size: 0.85rem; font-weight: 500; padding: 7px 12px; border-radius: 999px; transition: background 0.2s ease, color 0.2s ease; }
+    .nav-links a { text-decoration: none; color: var(--text-main); font-size: 0.84rem; font-weight: 500; padding: 7px 11px; border-radius: 999px; transition: background 0.2s ease, color 0.2s ease; }
     .nav-links a:hover { background: var(--accent-soft); color: var(--accent); }
 
     .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
@@ -183,6 +195,7 @@
     .icon-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
     .hide-xs { display: none; }
 
+    /* HERO */
     .hero {
       margin-top: 16px; border-radius: var(--radius-xl); padding: 24px 18px;
       display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; text-align: center;
@@ -224,11 +237,35 @@
     .ist-pill { padding: 9px 14px; border-radius: 16px; font-size: 0.8rem; display: flex; flex-direction: column; gap: 2px; width: 100%; max-width: 280px; }
     .ist-pill strong { color: var(--accent); font-size: 0.92rem; }
 
+    /* SECTIONS */
     section { margin-top: 26px; }
     .sec-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
     .sec-head h3 { font-family: var(--font-display); font-size: clamp(1.3rem, 4vw, 1.6rem); line-height: 1.2; }
     .sec-head p { font-size: 0.82rem; color: var(--text-muted); }
 
+    /* BHAKTI VICHAR + UTSAV COUNTDOWN ROW */
+    .duo-banner { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .vichar-card {
+      border-radius: var(--radius-xl); padding: 20px 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .vichar-quote {
+      font-family: var(--font-display); font-style: italic; font-size: 1.08rem; line-height: 1.48;
+      color: var(--text-main);
+    }
+    .utsav-card {
+      border-radius: var(--radius-xl); padding: 20px 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .countdown-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-box {
+      padding: 10px 6px; border-radius: 14px; text-align: center;
+      background: var(--glass-strong); border: 1px solid var(--glass-border);
+    }
+    .cd-box strong { display: block; font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); line-height: 1.1; }
+    .cd-box span { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+    /* AARTI TIMINGS */
     .season-toggle { display: inline-flex; padding: 3px; border-radius: 999px; gap: 3px; }
     .season-toggle button { border: none; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 0.75rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
     .season-toggle button.active { background: var(--accent); color: #fff; }
@@ -241,6 +278,89 @@
     .aarti-card h4 { font-size: 0.94rem; margin: 3px 0; }
     .aarti-card .time { font-size: 0.84rem; color: var(--text-muted); font-weight: 500; }
 
+    /* REELS & SHORTS LIVE FEED CAROUSEL */
+    .reels-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+    .reel-card {
+      flex: 0 0 245px;
+      scroll-snap-align: start;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .reel-media {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      background: #0F172A;
+      overflow: hidden;
+    }
+    .reel-media iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .reel-thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    .reel-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.12) 55%, rgba(0,0,0,0.22) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #fff;
+    }
+    .play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      padding-left: 3px;
+    }
+    .plat-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #fff;
+      z-index: 2;
+    }
+    .plat-yt { background: rgba(220, 38, 38, 0.9); }
+    .plat-ig { background: linear-gradient(135deg, #E1306C, #F77737); }
+    .reel-meta { padding: 11px; display: flex; flex-direction: column; gap: 6px; }
+    .reel-meta h4 { font-size: 0.85rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .reel-meta small { font-size: 0.7rem; color: var(--text-muted); }
+
+    /* GALLERY */
     .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
     .filter-row::-webkit-scrollbar { display: none; }
     .chip { border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-main); padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 0.78rem; font-weight: 500; white-space: nowrap; cursor: pointer; }
@@ -255,9 +375,10 @@
     .darshan-body h4 { font-size: 0.85rem; line-height: 1.28; }
     .darshan-body small { font-size: 0.7rem; color: var(--text-muted); }
     .card-actions { display: flex; gap: 6px; margin-top: 2px; }
-    .mini-btn { flex: 1; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--text-main); padding: 7px 6px; border-radius: 10px; font-family: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }
+    .mini-btn { flex: 1; border: 1px solid var(--glass-border); background: var(--glass-strong); color: var(--text-main); padding: 7px 6px; border-radius: 10px; font-family: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; text-decoration: none; }
     .mini-btn:active { background: var(--accent); color: #fff; border-color: transparent; }
 
+    /* HAZIRI & MALA */
     .split-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .panel { border-radius: var(--radius-xl); padding: 22px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
     .haziri-input-row { display: flex; gap: 8px; width: 100%; max-width: 340px; }
@@ -265,7 +386,7 @@
     .glass-input:focus { border-color: var(--accent); }
 
     .ticker-wrap { width: 100%; overflow: hidden; border-radius: 999px; padding: 7px 0; background: var(--pill-bg); margin-top: 4px; }
-    .ticker-track { display: inline-flex; gap: 24px; white-space: nowrap; animation: ticker 22s linear infinite; font-size: 0.78rem; font-weight: 500; padding-left: 100%; will-change: transform; }
+    .ticker-track { display: inline-flex; gap: 24px; white-space: nowrap; animation: ticker 24s linear infinite; font-size: 0.78rem; font-weight: 500; padding-left: 100%; will-change: transform; }
     @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
     .mala-ring-box { position: relative; width: 158px; height: 158px; cursor: pointer; user-select: none; transition: transform 0.12s ease; }
@@ -275,6 +396,7 @@
     .mala-count { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1; }
     .mala-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
 
+    /* WA BANNER & CARDS */
     .wa-banner {
       border-radius: var(--radius-xl); padding: 20px 18px;
       background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(18, 140, 126, 0.22));
@@ -291,28 +413,30 @@
     footer { margin-top: 32px; border-radius: var(--radius-xl); padding: 22px 16px; text-align: center; font-size: 0.8rem; color: var(--text-muted); }
     .disclaimer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--glass-border); font-size: 0.74rem; }
 
+    /* MOBILE DOCK */
     .ios-dock {
       position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 95;
-      width: calc(100% - 24px); max-width: 390px;
+      width: calc(100% - 24px); max-width: 400px;
       display: flex; align-items: center; justify-content: space-around; padding: 6px 8px; border-radius: 999px;
     }
     .ios-dock a, .ios-dock button {
       border: none; background: transparent; color: var(--text-main); text-decoration: none;
-      font-family: inherit; font-size: 0.68rem; font-weight: 600; padding: 6px 10px; border-radius: 999px;
+      font-family: inherit; font-size: 0.66rem; font-weight: 600; padding: 6px 8px; border-radius: 999px;
       cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
     .ios-dock span { font-size: 1.05rem; line-height: 1; }
 
+    /* MODALS */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(10, 12, 20, 0.56); backdrop-filter: blur(8px); z-index: 120; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
-    .modal-card { width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto; border-radius: var(--radius-xl); padding: 20px; animation: springPop 0.35s var(--spring); }
+    .modal-card { width: 100%; max-width: 500px; max-height: 86dvh; overflow-y: auto; border-radius: var(--radius-xl); padding: 20px; animation: springPop 0.35s var(--spring); }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes springPop { 0% { opacity: 0; transform: scale(0.92) translateY(18px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
     .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .close-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-main); font-size: 1rem; cursor: pointer; }
 
-    .tab-bar { display: flex; gap: 6px; margin-bottom: 14px; }
-    .tab-bar button { flex: 1; padding: 8px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-main); font-family: inherit; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+    .tab-bar { display: flex; gap: 5px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-bar button { flex: 1; min-width: 90px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text-main); font-family: inherit; font-weight: 600; font-size: 0.76rem; cursor: pointer; }
     .tab-bar button.active { background: var(--accent); color: #fff; border-color: transparent; }
 
     .form-group { margin-bottom: 11px; text-align: left; }
@@ -341,6 +465,7 @@
       .cta-row { justify-content: flex-start; }
       .hero-visual { order: 0; }
       .hero-pfp-wrap { width: 176px; height: 176px; }
+      .duo-banner { grid-template-columns: 1fr 1fr; }
       .aarti-grid { grid-template-columns: repeat(5, 1fr); }
       .aarti-card:last-child { grid-column: auto; }
       .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -358,6 +483,7 @@
 <body>
   <div id="toast" class="glass-strong">Radhe Radhe 🙏</div>
 
+  <!-- HEADER -->
   <header class="glass">
     <a href="#top" class="brand">
       <div class="pfp-ring" title="Admin: Change Logo/PFP" onclick="event.preventDefault(); openAdmin('logo');">
@@ -370,10 +496,10 @@
     </a>
 
     <nav class="nav-links">
+      <a href="#reels">Reels &amp; Shorts</a>
       <a href="#timings">Timings</a>
       <a href="#darshan">Darshan</a>
       <a href="#bhakti">Haziri &amp; Mala</a>
-      <a href="#social">Channels</a>
       <a href="#guide">Guide</a>
     </nav>
 
@@ -385,6 +511,7 @@
   </header>
 
   <main class="container" id="top">
+    <!-- HERO -->
     <section class="hero glass">
       <div>
         <div class="hero-badge">
@@ -392,10 +519,10 @@
           <span id="heroNextAarti">Next Aarti loading...</span>
         </div>
         <h2>Shri Radha Raman Lal Juu ke Nitya Darshan</h2>
-        <p>Vrindavan Dham ke prachin Shri Radha Raman Mandir ke daily shringar darshan, aarti timings, 108 naam jap mala aur bhakt parivaar ka digital aangan.</p>
+        <p>Vrindavan Dham ke prachin Shri Radha Raman Mandir ke daily shringar darshan, live Reels &amp; Shorts, aarti timings, 108 naam jap mala aur bhakt parivaar ka digital aangan.</p>
         <div class="cta-row">
-          <a href="#darshan" class="btn btn-primary">🌸 Aaj Ka Darshan</a>
-          <a href="#bhakti" class="btn btn-glass">🙏 Radhe Radhe</a>
+          <a href="#reels" class="btn btn-primary">🎬 Reels &amp; Shorts</a>
+          <a href="#darshan" class="btn btn-glass">🌸 Aaj Ka Darshan</a>
           <a href="https://whatsapp.com/channel/0029VbCQFTNIHphEk5ZjUz2J" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp (151+)</a>
         </div>
       </div>
@@ -413,6 +540,55 @@
       </div>
     </section>
 
+    <!-- AAJ KA BHAKTI VICHAR + UPCOMING UTSAV & EKADASHI COUNTDOWN -->
+    <section class="duo-banner">
+      <div class="vichar-card glass">
+        <div>
+          <span style="font-size:0.72rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.5px;">✨ Aaj Ka Braj Pad &amp; Vichar</span>
+          <p class="vichar-quote" id="vicharText" style="margin-top:8px;"></p>
+          <small id="vicharSource" style="display:block; margin-top:6px; color:var(--text-muted); font-size:0.76rem;"></small>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="mini-btn" style="flex:none; padding:7px 14px;" onclick="nextVichar()">🔄 Agla Vichar</button>
+          <button class="mini-btn" style="flex:none; padding:7px 14px;" onclick="shareVichar()">📲 WhatsApp Share</button>
+        </div>
+      </div>
+
+      <div class="utsav-card glass">
+        <div>
+          <span style="font-size:0.72rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.5px;">🪔 Agla Utsav / Ekadashi</span>
+          <h4 id="utsavName" style="font-family:var(--font-display); font-size:1.3rem; margin-top:4px;">Loading...</h4>
+          <p id="utsavMeta" style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div class="countdown-boxes">
+          <div class="cd-box"><strong id="cdDays">00</strong><span>Din</span></div>
+          <div class="cd-box"><strong id="cdHours">00</strong><span>Ghante</span></div>
+          <div class="cd-box"><strong id="cdMins">00</strong><span>Min</span></div>
+          <div class="cd-box"><strong id="cdSecs">00</strong><span>Sec</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE REELS & YOUTUBE SHORTS FEED -->
+    <section id="reels">
+      <div class="sec-head">
+        <div>
+          <h3>Latest Darshan Reels &amp; Shorts</h3>
+          <p>Instagram (@radha_raman_juu.darshan) &amp; YouTube (@radharamanjuu_official) <span id="feedSyncBadge" class="sync-badge" style="margin-left:4px;">Ready</span></p>
+        </div>
+        <button class="btn btn-glass" style="padding:8px 14px; font-size:0.78rem;" onclick="openAdmin('reels')">＋ Reel / Short Jodein</button>
+      </div>
+
+      <div class="filter-row" id="reelFilterRow">
+        <button class="chip active" onclick="filterReels('All', this)">Sabhi Videos</button>
+        <button class="chip" onclick="filterReels('YouTube', this)">▶️ YouTube Shorts</button>
+        <button class="chip" onclick="filterReels('Instagram', this)">📸 Insta Reels</button>
+      </div>
+
+      <div class="reels-strip" id="reelsStrip"></div>
+    </section>
+
+    <!-- AARTI TIMINGS -->
     <section id="timings">
       <div class="sec-head">
         <div>
@@ -427,13 +603,14 @@
       <div class="aarti-grid" id="aartiGrid"></div>
     </section>
 
+    <!-- DARSHAN GALLERY -->
     <section id="darshan">
       <div class="sec-head">
         <div>
           <h3>Aaj Ka Shringar &amp; Gallery</h3>
           <p>HD download ya WhatsApp share karein <span id="syncStatus" class="sync-badge" style="margin-left:4px;">Local Mode</span></p>
         </div>
-        <button class="btn btn-glass" style="padding:8px 14px; font-size:0.78rem;" onclick="openAdmin('upload')">＋ Upload</button>
+        <button class="btn btn-glass" style="padding:8px 14px; font-size:0.78rem;" onclick="openAdmin('upload')">＋ Photo Upload</button>
       </div>
 
       <div class="filter-row" id="filterRow">
@@ -447,15 +624,16 @@
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
+    <!-- DIGITAL HAZIRI (CLOUD SYNCED) & 108 NAAM JAP MALA -->
     <section id="bhakti" class="split-grid">
       <div class="panel glass">
-        <span style="font-size:0.74rem; font-weight:600; color:var(--accent); text-transform:uppercase;">Digital Bhakt Wall</span>
+        <span style="font-size:0.74rem; font-weight:600; color:var(--accent); text-transform:uppercase;">Live Bhakt Wall <span id="haziriSyncDot"></span></span>
         <h3 style="font-family:var(--font-display); font-size:1.4rem;">Apni Haziri Lagayein</h3>
         <p style="font-size:0.83rem; color:var(--text-muted);">Aaj <strong id="haziriCount" style="color:var(--accent);">1,548</strong> bhakton ne Shri Radha Raman Ji ke charno mein haziri lagayi.</p>
         <div class="haziri-input-row">
           <input type="text" id="bhaktName" class="glass-input" placeholder="Aapka Naam, Shehar" maxlength="40" />
         </div>
-        <button class="btn btn-primary" onclick="markHaziri()">🙏 Radhe Radhe Bolein</button>
+        <button class="btn btn-primary" id="haziriBtn" onclick="markHaziri()">🙏 Radhe Radhe Bolein</button>
         <div class="ticker-wrap">
           <div class="ticker-track" id="bhaktTicker"></div>
         </div>
@@ -479,6 +657,7 @@
       </div>
     </section>
 
+    <!-- WHATSAPP & SOCIAL CHANNELS -->
     <section id="social">
       <div class="wa-banner glass">
         <div>
@@ -519,6 +698,7 @@
       </div>
     </section>
 
+    <!-- KATHA, AARTI, GUIDE & CONTACT -->
     <section id="guide">
       <div class="sec-head">
         <div>
@@ -565,6 +745,7 @@
       </div>
     </section>
 
+    <!-- FOOTER -->
     <footer class="glass">
       <div style="display:flex; flex-direction:column; align-items:center; gap:9px;">
         <div class="pfp-ring" style="width:48px; height:48px;">
@@ -587,14 +768,16 @@
     </footer>
   </main>
 
+  <!-- MOBILE iOS GLASS DOCK -->
   <nav class="ios-dock glass-strong">
     <a href="#top"><span>🏠</span>Home</a>
+    <a href="#reels"><span>🎬</span>Reels</a>
     <a href="#darshan"><span>🌸</span>Darshan</a>
     <a href="#bhakti"><span>📿</span>Mala</a>
     <button onclick="openAdmin('upload')"><span>🔒</span>Admin</button>
-    <button onclick="cycleTheme()"><span>🎨</span>Theme</button>
   </nav>
 
+  <!-- ADMIN MODAL -->
   <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
     <div class="modal-card glass-strong">
       <div class="modal-top">
@@ -605,17 +788,20 @@
       <div id="adminLockScreen" style="text-align:center; padding:8px 0;">
         <div style="font-size:2rem; margin-bottom:8px;">🔐</div>
         <h4 style="margin-bottom:6px;">Admin PIN Daalein</h4>
-        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;">Sirf website owner hi naye darshan upload kar sakte hain.</p>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;">Sirf website owner hi darshan, Reels aur Shorts update kar sakte hain.</p>
         <input type="password" id="adminPinInput" class="glass-input" placeholder="Enter Admin PIN" style="text-align:center; letter-spacing:4px; font-weight:700; margin-bottom:12px;" onkeydown="if(event.key==='Enter') unlockAdmin()" />
         <button class="btn btn-primary" style="width:100%;" onclick="unlockAdmin()">Unlock Admin Panel 🔓</button>
       </div>
 
       <div id="adminUnlockedArea" style="display:none;">
         <div class="tab-bar">
-          <button id="tabUpload" class="active" onclick="switchAdminTab('upload')">📸 Darshan Upload</button>
-          <button id="tabLogo" onclick="switchAdminTab('logo')">🖼️ Set Logo</button>
+          <button id="tabUpload" class="active" onclick="switchAdminTab('upload')">📸 Photo</button>
+          <button id="tabReels" onclick="switchAdminTab('reels')">🎬 Reel/Short</button>
+          <button id="tabSync" onclick="switchAdminTab('sync')">🔄 Auto-Sync</button>
+          <button id="tabLogo" onclick="switchAdminTab('logo')">🖼️ Logo</button>
         </div>
 
+        <!-- TAB 1: PHOTO UPLOAD -->
         <div id="adminUploadPane">
           <div class="form-group">
             <label>Photo Chunein (Auto-compressed HD JPEG)</label>
@@ -637,9 +823,42 @@
           <button class="btn btn-primary" id="publishBtn" style="width:100%;" onclick="publishDarshan()">Publish Darshan 🌸</button>
         </div>
 
+        <!-- TAB 2: ADD YOUTUBE SHORT / INSTAGRAM REEL -->
+        <div id="adminReelsPane" style="display:none;">
+          <p style="font-size:0.77rem; color:var(--text-muted); margin-bottom:10px;">
+            Koi bhi <strong>YouTube Short / Video</strong> ya <strong>Instagram Reel</strong> ka link paste karein — website &amp; app par turant playable card ban jayega!
+          </p>
+          <div class="form-group">
+            <label>YouTube Short ya Instagram Reel Link</label>
+            <input type="url" id="reelUrlInput" class="glass-input" placeholder="https://youtube.com/shorts/... ya instagram.com/reel/..." />
+          </div>
+          <div class="form-group">
+            <label>Video Title / Caption</label>
+            <input type="text" id="reelTitleInput" class="glass-input" placeholder="e.g. Aaj ka Divya Shringar Darshan 🌸" />
+          </div>
+          <button class="btn btn-primary" id="publishReelBtn" style="width:100%;" onclick="publishReelOrShort()">Add to Website &amp; App 🎬</button>
+        </div>
+
+        <!-- TAB 3: AUTO-SYNC SETTINGS -->
+        <div id="adminSyncPane" style="display:none;">
+          <p style="font-size:0.77rem; color:var(--text-muted); margin-bottom:10px;">
+            Ek baar apna <strong>YouTube Channel ID</strong> (jo <code>UC...</code> se shuru hota hai) aur optional <strong>Behold.so Instagram Feed URL</strong> daalein — naye uploads apne aap website par aa jayenge!
+          </p>
+          <div class="form-group">
+            <label>YouTube Channel ID (e.g. UCxxxxxxxxxxxxxxxx)</label>
+            <input type="text" id="ytChannelIdInput" class="glass-input" placeholder="UC..." />
+          </div>
+          <div class="form-group">
+            <label>Instagram Behold.so JSON Feed URL (Optional)</label>
+            <input type="url" id="igFeedUrlInput" class="glass-input" placeholder="https://feeds.behold.so/dqp2PAXxoHBpgGDLHDyb" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="saveAutoSyncConfig()">Save &amp; Sync Now 🔄</button>
+        </div>
+
+        <!-- TAB 4: LOGO -->
         <div id="adminLogoPane" style="display:none;">
           <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-            Aapka default logo <strong>logo.jpg</strong> already set hai. Yahan se aap local preview ke liye change kar sakte hain:
+            Aapka default logo <strong>logo.jpg</strong> already set hai. Yahan se local preview ke liye change kar sakte hain:
           </p>
           <div class="form-group">
             <label>Phone/Laptop se Naya Logo Chunein</label>
@@ -658,6 +877,7 @@
     </div>
   </div>
 
+  <!-- LIGHTBOX MODAL -->
   <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) closeModal('lightboxModal')">
     <div class="modal-card glass-strong" style="text-align:center;">
       <div class="modal-top">
@@ -672,6 +892,7 @@
     </div>
   </div>
 
+  <!-- INFO MODAL -->
   <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeModal('infoModal')">
     <div class="modal-card glass-strong">
       <div class="modal-top">
@@ -683,9 +904,16 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-    const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
-    const ADMIN_PIN    = '1080';
+    /* =====================================================================
+       ⚙️ CONFIGURATION (YAHAN APNI KEYS DAALEIN — SAB AUTO-SYNC HO JAYEGA)
+       ===================================================================== */
+    const SUPABASE_URL       = 'YOUR_SUPABASE_URL';      // Supabase -> Settings -> API -> URL
+    const SUPABASE_KEY       = 'YOUR_SUPABASE_ANON_KEY'; // Supabase -> Settings -> API -> anon public
+    const ADMIN_PIN          = '2006';                   // Apna secret Admin PIN yahan badal lein
+
+    // AUTO-SYNC: Apna YouTube Channel ID (UC...) aur Behold.so Insta Feed URL yahan daalein:
+    const DEFAULT_YT_CHANNEL_ID = ''; // e.g. 'https://www.youtube.com/channel/UCanhV7Nr8Lac_tkh_9GsKXg' (YouTube Studio -> Customization -> Basic Info)
+    const DEFAULT_IG_FEED_URL   = ''; // e.g. 'https://feeds.behold.so/dqp2PAXxoHBpgGDLHDyb' (Free Behold.so account se)
 
     let sb = null;
     let isAdminUnlocked = sessionStorage.getItem('rr_admin_ok') === '1';
@@ -723,6 +951,9 @@
       document.querySelectorAll('.site-logo-img').forEach(img => { img.src = src || 'logo.jpg'; });
     }
 
+    /* =========================================
+       THEMES
+       ========================================= */
     const THEMES = [
       { id: 'saffron', label: 'Saffron' },
       { id: 'cream', label: 'Cream' },
@@ -750,6 +981,326 @@
       showToast(`Theme: ${t.label} ✨`);
     }
 
+    /* =========================================
+       AAJ KA BRAJ PAD & BHAKTI VICHAR
+       ========================================= */
+    const VICHARS = [
+      { text: "“Radha Raman Lal Juu ke darshan matr se hriday ki saari vyakulata shant ho jaati hai.”", src: "— Vrindavan Bhakti Vichar" },
+      { text: "“Jahan Radha naam ka smaran hota hai, wahan swayam Shri Radha Raman virajmaan rehte hain.”", src: "— Braj Rasik Vaani" },
+      { text: "“Prem aur samarpan hi Thakur Ji ko paane ka sabse saral aur pavitra marg hai.”", src: "— Shri Gopal Bhatt Goswami Parampara" },
+      { text: "“Subah uthkar pratham darshan aur ek baar hriday se ‘Radhe Radhe’ bolna din ko mangalmay bana deta hai.”", src: "— Nitya Bhakti Sutra" },
+      { text: "“Vrindavan ki raj mein basne wala har kan Shri Radha-Krishna ki kripa ka prateek hai.”", src: "— Braj Dham Mahima" }
+    ];
+    let vicharIdx = new Date().getDate() % VICHARS.length;
+
+    function renderVichar() {
+      const v = VICHARS[vicharIdx];
+      document.getElementById('vicharText').textContent = v.text;
+      document.getElementById('vicharSource').textContent = v.src;
+    }
+    function nextVichar() {
+      vicharIdx = (vicharIdx + 1) % VICHARS.length;
+      renderVichar();
+    }
+    function shareVichar() {
+      const v = VICHARS[vicharIdx];
+      const msg = `✨ Aaj Ka Bhakti Vichar:\n${v.text}\n${v.src}\n\n🙏 Jai Shri Radha Raman Juu!\nWhatsApp Channel: https://whatsapp.com/channel/0029VbCQFTNIHphEk5ZjUz2J`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    /* =========================================
+       UPCOMING UTSAV & EKADASHI LIVE COUNTDOWN
+       ========================================= */
+    const UTSAVS = [
+      { name: "Utpanna Ekadashi", date: "2026-12-04T06:00:00+05:30", desc: "Margashirsha Krishna Ekadashi • Vishesh Bhog & Darshan" },
+      { name: "Gita Jayanti & Mokshada Ekadashi", date: "2026-12-20T06:00:00+05:30", desc: "Shrimad Bhagavad Gita Prakatya Diwas" },
+      { name: "Saphala Ekadashi", date: "2027-01-03T06:00:00+05:30", desc: "Pausha Krishna Ekadashi • Vrindavan Vishesh Darshan" },
+      { name: "Makar Sankranti Utsav", date: "2027-01-14T06:00:00+05:30", desc: "Khichdi Mahotsav & Pratah Shringar" },
+      { name: "Basant Panchami (Holi Aarambh)", date: "2027-02-11T08:00:00+05:30", desc: "Vrindavan mein 40 din ke Holi Utsav ka shubharambh" },
+      { name: "Rangbhari Ekadashi", date: "2027-03-19T08:00:00+05:30", desc: "Shri Radha Raman Mandir mein Divya Rang-Gulal Holi" },
+      { name: "Holi Mahotsav", date: "2027-03-22T08:00:00+05:30", desc: "Braj Dham Rangotsav & Vishesh Shringar" },
+      { name: "Akshaya Tritiya (Chandan Yatra)", date: "2027-05-09T08:00:00+05:30", desc: "Thakur Ji ka Divya Chandan Shringar Darshan" },
+      { name: "Shri Radha Raman Prakatya Utsav", date: "2027-05-20T08:00:00+05:30", desc: "Vaishakh Purnima • Mahabhishake & Prakatya Mahotsav" }
+    ];
+
+    function updateUtsavCountdown() {
+      const now = new Date();
+      let next = UTSAVS.find(u => new Date(u.date) > now) || UTSAVS[UTSAVS.length - 1];
+      const target = new Date(next.date);
+      const diff = Math.max(0, target - now);
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('utsavName').textContent = next.name;
+      document.getElementById('utsavMeta').textContent = `${target.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} • ${next.desc}`;
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+
+    /* =========================================
+       LIVE YOUTUBE SHORTS & INSTAGRAM REELS ENGINE
+       ========================================= */
+    let socialFeed = [];
+    let reelFilter = 'All';
+
+    function parseYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function parseInstagramCode(url) {
+      if (!url) return null;
+      const m = url.match(/instagram\.com\/(?:reel|p|tv)\/([A-Za-z0-9_-]+)/);
+      return m ? m[1] : null;
+    }
+
+    async function loadSocialFeed() {
+      const badge = document.getElementById('feedSyncBadge');
+      const ytId = store.get('rr_yt_channel_id', DEFAULT_YT_CHANNEL_ID);
+      const igFeed = store.get('rr_ig_feed_url', DEFAULT_IG_FEED_URL);
+
+      // Populate admin inputs
+      const ytIn = document.getElementById('ytChannelIdInput');
+      const igIn = document.getElementById('igFeedUrlInput');
+      if (ytIn) ytIn.value = ytId || '';
+      if (igIn) igIn.value = igFeed || '';
+
+      let combined = [];
+
+      // 1. Load manually added Reels/Shorts from Supabase or localStorage
+      if (sb) {
+        try {
+          const { data } = await sb.from('social_posts').select('*').order('id', { ascending: false }).limit(20);
+          if (data && data.length) {
+            combined.push(...data.map(r => ({
+              id: 'sb-' + r.id,
+              platform: r.platform,
+              title: r.title,
+              url: r.url,
+              embedId: r.embed_id,
+              thumb: r.thumb || 'logo.jpg',
+              date: r.date || 'Latest'
+            })));
+          }
+        } catch (e) { console.warn('social_posts table not ready yet:', e); }
+      }
+
+      const localReels = store.get('rr_local_reels', []);
+      combined.push(...localReels);
+
+      // 2. Auto-fetch YouTube Shorts/Videos via official YouTube RSS + rss2json
+      let syncedCount = 0;
+      if (ytId && ytId.startsWith('UC')) {
+        try {
+          const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${ytId}`);
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+          const json = await res.json();
+          if (json.status === 'ok' && json.items) {
+            syncedCount++;
+            json.items.slice(0, 8).forEach(item => {
+              const vid = parseYouTubeId(item.link);
+              if (vid) {
+                combined.push({
+                  id: 'yt-' + vid,
+                  platform: 'YouTube',
+                  title: item.title,
+                  url: item.link,
+                  embedId: vid,
+                  thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+                  date: new Date(item.pubDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+                });
+              }
+            });
+          }
+        } catch (e) { console.warn('YT RSS sync error:', e); }
+      }
+
+      // 3. Auto-fetch Instagram Reels via Behold.so JSON Feed
+      if (igFeed && igFeed.startsWith('http')) {
+        try {
+          const res = await fetch(igFeed);
+          const posts = await res.json();
+          const list = Array.isArray(posts) ? posts : (posts.posts || []);
+          if (list.length) {
+            syncedCount++;
+            list.slice(0, 8).forEach(p => {
+              const code = parseInstagramCode(p.permalink || '');
+              combined.push({
+                id: 'ig-' + (p.id || code),
+                platform: 'Instagram',
+                title: (p.caption || 'Shri Radha Raman Juu Darshan').slice(0, 75),
+                url: p.permalink,
+                embedId: code,
+                thumb: p.thumbnailUrl || p.mediaUrl || 'logo.jpg',
+                date: p.timestamp ? new Date(p.timestamp).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Instagram'
+              });
+            });
+          }
+        } catch (e) { console.warn('IG Behold sync error:', e); }
+      }
+
+      // Remove duplicates by url
+      const seen = new Set();
+      socialFeed = combined.filter(item => {
+        if (!item.url || seen.has(item.url)) return false;
+        seen.add(item.url);
+        return true;
+      });
+
+      badge.textContent = syncedCount > 0 ? '🟢 Auto-Synced Live' : (socialFeed.length ? '🟢 Live Feed' : 'Setup Auto-Sync');
+      renderReels();
+    }
+
+    function renderReels() {
+      const strip = document.getElementById('reelsStrip');
+      const items = reelFilter === 'All' ? socialFeed : socialFeed.filter(i => i.platform === reelFilter);
+
+      if (!items.length) {
+        strip.innerHTML = `
+          <div class="reel-card glass" style="flex: 0 0 265px;">
+            <div class="reel-media">
+              <div class="reel-thumb-wrap" onclick="window.open('https://instagram.com/radha_raman_juu.darshan', '_blank')">
+                <img src="logo.jpg" alt="Instagram Reels" />
+                <span class="plat-badge plat-ig">📸 Instagram</span>
+                <div class="play-overlay">
+                  <div class="play-circle">▶</div>
+                  <span style="font-size:0.78rem; font-weight:600;">@radha_raman_juu.darshan</span>
+                </div>
+              </div>
+            </div>
+            <div class="reel-meta">
+              <h4>Daily Shringar Reels dekhein</h4>
+              <small>Admin → Reel/Short ya Auto-Sync se live jodein</small>
+            </div>
+          </div>
+
+          <div class="reel-card glass" style="flex: 0 0 265px;">
+            <div class="reel-media">
+              <div class="reel-thumb-wrap" onclick="window.open('https://youtube.com/@radharamanjuu_official/shorts', '_blank')">
+                <img src="logo.jpg" alt="YouTube Shorts" />
+                <span class="plat-badge plat-yt">▶️ YouTube Shorts</span>
+                <div class="play-overlay">
+                  <div class="play-circle">▶</div>
+                  <span style="font-size:0.78rem; font-weight:600;">@radharamanjuu_official</span>
+                </div>
+              </div>
+            </div>
+            <div class="reel-meta">
+              <h4>Latest Darshan Shorts dekhein</h4>
+              <small>Admin → Auto-Sync mein YT Channel ID daalein</small>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      strip.innerHTML = items.map((item, idx) => {
+        const isYT = item.platform === 'YouTube';
+        return `
+          <article class="reel-card glass">
+            <div class="reel-media" id="reel-slot-${idx}">
+              <span class="plat-badge ${isYT ? 'plat-yt' : 'plat-ig'}">${isYT ? '▶️ YouTube' : '📸 Instagram'}</span>
+              <div class="reel-thumb-wrap" onclick="playInlineReel(${idx})">
+                <img src="${item.thumb}" alt="${item.title}" loading="lazy" onerror="this.src='logo.jpg'" />
+                <div class="play-overlay">
+                  <div class="play-circle">▶</div>
+                  <span style="font-size:0.72rem; font-weight:600; background:rgba(0,0,0,0.45); padding:3px 10px; border-radius:999px;">Tap to Play</span>
+                </div>
+              </div>
+            </div>
+            <div class="reel-meta">
+              <h4>${item.title}</h4>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <small>${item.date}</small>
+                <a href="${item.url}" target="_blank" rel="noopener" style="font-size:0.72rem; font-weight:600; color:var(--accent); text-decoration:none;">Open App ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function playInlineReel(idx) {
+      const items = reelFilter === 'All' ? socialFeed : socialFeed.filter(i => i.platform === reelFilter);
+      const item = items[idx];
+      if (!item) return;
+      const slot = document.getElementById(`reel-slot-${idx}`);
+      if (item.platform === 'YouTube' && item.embedId) {
+        slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.embedId}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (item.platform === 'Instagram' && item.embedId) {
+        slot.innerHTML = `<iframe src="https://www.instagram.com/reel/${item.embedId}/embed" allowtransparency="true" allowfullscreen></iframe>`;
+      } else {
+        window.open(item.url, '_blank', 'noopener');
+      }
+    }
+
+    function filterReels(plat, btn) {
+      reelFilter = plat;
+      document.querySelectorAll('#reelFilterRow .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderReels();
+    }
+
+    async function publishReelOrShort() {
+      const url = document.getElementById('reelUrlInput').value.trim();
+      const title = document.getElementById('reelTitleInput').value.trim() || 'Shri Radha Raman Juu Darshan 🌸';
+      const btn = document.getElementById('publishReelBtn');
+
+      const ytId = parseYouTubeId(url);
+      const igCode = parseInstagramCode(url);
+
+      if (!ytId && !igCode) {
+        return showToast('Valid YouTube Short ya Instagram Reel link paste karein!');
+      }
+
+      const platform = ytId ? 'YouTube' : 'Instagram';
+      const embedId = ytId || igCode;
+      const thumb = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : 'logo.jpg';
+      const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+
+      btn.disabled = true; btn.textContent = 'Saving... ⏳';
+      try {
+        if (sb) {
+          const { error } = await sb.from('social_posts').insert([{ platform, title, url, embed_id: embedId, thumb, date: dateStr }]);
+          if (error) throw error;
+          showToast(`${platform} video live cloud par add ho gaya! 🎬`);
+        } else {
+          const list = store.get('rr_local_reels', []);
+          list.unshift({ id: 'loc-' + Date.now(), platform, title, url, embedId, thumb, date: dateStr });
+          store.set('rr_local_reels', list);
+          showToast(`${platform} video website par add ho gaya! 🎬`);
+        }
+        document.getElementById('reelUrlInput').value = '';
+        document.getElementById('reelTitleInput').value = '';
+        closeModal('adminModal');
+        await loadSocialFeed();
+      } catch (err) {
+        console.error(err);
+        showToast('Error: supabase_setup.sql dobara run karein.');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Add to Website & App 🎬';
+      }
+    }
+
+    function saveAutoSyncConfig() {
+      const ytId = document.getElementById('ytChannelIdInput').value.trim();
+      const igUrl = document.getElementById('igFeedUrlInput').value.trim();
+      store.set('rr_yt_channel_id', ytId);
+      store.set('rr_ig_feed_url', igUrl);
+      closeModal('adminModal');
+      showToast('Auto-Sync settings saved! Syncing... 🔄');
+      loadSocialFeed();
+    }
+
+    /* =========================================
+       LIVE IST CLOCK & 5 AARTI TIMINGS
+       ========================================= */
     const TIMINGS = {
       winter: [
         { name: 'Mangala Aarti', time: '05:30 AM', hour: 5, min: 30, tag: 'Pratah' },
@@ -809,6 +1360,9 @@
       });
     }
 
+    /* =========================================
+       DARSHAN GALLERY
+       ========================================= */
     function makeArtCard(title, subtitle, c1, c2) {
       return "data:image/svg+xml;utf8," + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
@@ -961,6 +1515,9 @@
       document.getElementById('lightboxModal').classList.add('open');
     }
 
+    /* =========================================
+       LIVE CLOUD DIGITAL HAZIRI (SUPABASE + LOCAL FALLBACK)
+       ========================================= */
     let haziriCount = store.get('rr_haziri_count', 1548);
     let bhakts = store.get('rr_bhakts', [
       'Aditya, Vrindavan – Radhe Radhe 🙏',
@@ -969,14 +1526,37 @@
       'Meera, Mathura – Shri Harivansh 🙏'
     ]);
 
+    async function loadLiveHaziri() {
+      if (sb) {
+        try {
+          const { data, count, error } = await sb
+            .from('haziri')
+            .select('bhakt_name', { count: 'exact' })
+            .order('id', { ascending: false })
+            .limit(20);
+          if (!error) {
+            document.getElementById('haziriSyncDot').textContent = '• 🟢 Live';
+            haziriCount = 1548 + (count || 0);
+            if (data && data.length) {
+              bhakts = data.map(r => `${r.bhakt_name} – Radhe Radhe 🙏`);
+            }
+          }
+        } catch (e) { console.warn('Haziri cloud sync fallback:', e); }
+      }
+      renderHaziri();
+    }
+
     function renderHaziri() {
       document.getElementById('haziriCount').textContent = haziriCount.toLocaleString('en-IN');
       document.getElementById('bhaktTicker').innerHTML = bhakts.map(b => `<span>🌸 ${b}</span>`).join('');
     }
 
-    function markHaziri() {
+    async function markHaziri() {
       const input = document.getElementById('bhaktName');
       const name = input.value.trim() || 'Ek Bhakt, Bharat';
+      const btn = document.getElementById('haziriBtn');
+      btn.disabled = true;
+
       haziriCount++;
       bhakts.unshift(`${name} – Radhe Radhe 🙏`);
       if (bhakts.length > 20) bhakts.pop();
@@ -987,8 +1567,17 @@
       burstPetals(14);
       if (navigator.vibrate) navigator.vibrate(20);
       showToast('Aapki Haziri lag gayi • Radhe Radhe 🙏');
+
+      if (sb) {
+        try { await sb.from('haziri').insert([{ bhakt_name: name }]); }
+        catch (e) { console.warn('Haziri insert failed:', e); }
+      }
+      btn.disabled = false;
     }
 
+    /* =========================================
+       108 MALA
+       ========================================= */
     let malaBeads = store.get('rr_mala_beads', 0);
     let malaDone = store.get('rr_mala_done', 0);
 
@@ -1035,6 +1624,9 @@
       }
     }
 
+    /* =========================================
+       ADMIN MODAL & TABS
+       ========================================= */
     function openAdmin(tab) {
       document.getElementById('adminModal').classList.add('open');
       if (isAdminUnlocked) {
@@ -1044,6 +1636,7 @@
       } else {
         document.getElementById('adminLockScreen').style.display = 'block';
         document.getElementById('adminUnlockedArea').style.display = 'none';
+        window._pendingTab = tab || 'upload';
         setTimeout(() => document.getElementById('adminPinInput').focus(), 120);
       }
     }
@@ -1055,15 +1648,22 @@
         document.getElementById('adminPinInput').value = '';
         document.getElementById('adminLockScreen').style.display = 'none';
         document.getElementById('adminUnlockedArea').style.display = 'block';
+        switchAdminTab(window._pendingTab || 'upload');
         showToast('Admin Panel Unlocked 🔓');
       } else { showToast('Galat PIN! Dobara koshish karein ❌'); }
     }
 
     function switchAdminTab(tab) {
-      document.getElementById('tabUpload').classList.toggle('active', tab === 'upload');
-      document.getElementById('tabLogo').classList.toggle('active', tab === 'logo');
-      document.getElementById('adminUploadPane').style.display = tab === 'upload' ? 'block' : 'none';
-      document.getElementById('adminLogoPane').style.display = tab === 'logo' ? 'block' : 'none';
+      const map = {
+        upload: ['tabUpload', 'adminUploadPane'],
+        reels:  ['tabReels',  'adminReelsPane'],
+        sync:   ['tabSync',   'adminSyncPane'],
+        logo:   ['tabLogo',   'adminLogoPane']
+      };
+      Object.entries(map).forEach(([k, [btnId, paneId]]) => {
+        document.getElementById(btnId).classList.toggle('active', k === tab);
+        document.getElementById(paneId).style.display = k === tab ? 'block' : 'none';
+      });
     }
 
     async function handleLogoUpload(e) {
@@ -1100,6 +1700,7 @@
       document.getElementById('infoModal').classList.add('open');
     }
 
+    /* TANPURA DHUN & PWA */
     let audioCtx = null, oscs = [], isPlaying = false;
     function toggleDhun() {
       const btn = document.getElementById('audioBtn');
@@ -1130,16 +1731,20 @@
       window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
     }
 
+    /* INIT */
     window.addEventListener('DOMContentLoaded', () => {
       initSupabase();
       initTheme();
       applyLogo(store.get('rr_logo', 'logo.jpg'));
+      renderVichar();
+      updateUtsavCountdown();
       renderTimings();
+      loadSocialFeed();
       loadLiveGallery();
-      renderHaziri();
+      loadLiveHaziri();
       renderMala();
       updateClock();
-      setInterval(updateClock, 1000);
+      setInterval(() => { updateClock(); updateUtsavCountdown(); }, 1000);
       setInterval(renderTimings, 60000);
     });
   </script>
