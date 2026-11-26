@@ -850,7 +850,7 @@
           </div>
           <div class="form-group">
             <label>Instagram Behold.so JSON Feed URL (Optional)</label>
-            <input type="url" id="igFeedUrlInput" class="glass-input" placeholder="https://feeds.behold.so/dqp2PAXxoHBpgGDLHDyb" />
+            <input type="url" id="igFeedUrlInput" class="glass-input" placeholder="https://feeds.behold.so/..." />
           </div>
           <button class="btn btn-primary" style="width:100%;" onclick="saveAutoSyncConfig()">Save &amp; Sync Now 🔄</button>
         </div>
@@ -909,11 +909,11 @@
        ===================================================================== */
     const SUPABASE_URL       = 'YOUR_SUPABASE_URL';      // Supabase -> Settings -> API -> URL
     const SUPABASE_KEY       = 'YOUR_SUPABASE_ANON_KEY'; // Supabase -> Settings -> API -> anon public
-    const ADMIN_PIN          = '2006';                   // Apna secret Admin PIN yahan badal lein
+    const ADMIN_PIN          = '1080';                   // Apna secret Admin PIN yahan badal lein
 
     // AUTO-SYNC: Apna YouTube Channel ID (UC...) aur Behold.so Insta Feed URL yahan daalein:
-    const DEFAULT_YT_CHANNEL_ID = ''; // e.g. 'https://www.youtube.com/channel/UCanhV7Nr8Lac_tkh_9GsKXg' (YouTube Studio -> Customization -> Basic Info)
-    const DEFAULT_IG_FEED_URL   = ''; // e.g. 'https://feeds.behold.so/dqp2PAXxoHBpgGDLHDyb' (Free Behold.so account se)
+    const DEFAULT_YT_CHANNEL_ID = 'UCanhV7Nr8Lac_tkh_9GsKXg'; // e.g. 'UCxxxxxxxxxxxxxx' (YouTube Studio -> Customization -> Basic Info)
+    const DEFAULT_IG_FEED_URL   = 'https://feeds.behold.so/dqp2PAXxoHBpgGDLHDyb'; // e.g. 'https://feeds.behold.so/xxxxxxxx' (Free Behold.so account se)
 
     let sb = null;
     let isAdminUnlocked = sessionStorage.getItem('rr_admin_ok') === '1';
