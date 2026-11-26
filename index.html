@@ -493,7 +493,7 @@
   <!-- HEADER -->
   <header class="glass">
     <a href="#top" class="brand">
-      <div class="pfp-ring" title="Admin: Change Logo/PFP" onclick="event.preventDefault(); openAdmin('logo');">
+      <div class="pfp-ring" title="Admin: Change Logo/PFP" onclick="event.preventDefault();">
         <img class="site-logo-img" src="logo.jpg" alt="Shri Radha Raman Juu" />
       </div>
       <div class="brand-text">
@@ -505,7 +505,6 @@
     <nav class="nav-links">
       <a href="#reels">Reels &amp; Shorts</a>
       <a href="#timings">Timings</a>
-      <a href="#darshan">Darshan</a>
       <a href="#bhakti">Naam Jap Mala</a>
       <a href="#guide">Guide</a>
     </nav>
@@ -513,7 +512,7 @@
     <div class="header-actions">
       <button class="icon-btn" id="audioBtn" onclick="toggleDhun()" title="Shant Tanpura Dhun">🎵 <span class="hide-xs">Dhun</span></button>
       <button class="icon-btn" id="themeBtn" onclick="cycleTheme()" title="Switch Theme">🎨 <span class="hide-xs" id="themeName">Saffron</span></button>
-      <button class="icon-btn active" onclick="openAdmin('upload')" title="Admin Panel">🔒 <span class="hide-xs">Admin</span></button>
+      <button class="icon-btn active" onclick="openAdmin('reels')" title="Admin Panel">🔒 <span class="hide-xs">Admin</span></button>
     </div>
   </header>
 
@@ -537,7 +536,6 @@
       <div class="hero-visual">
         <div class="hero-pfp-wrap">
           <img class="site-logo-img" src="logo.jpg" alt="Shri Radha Raman Juu Logo" />
-          <button class="edit-pfp-chip" onclick="openAdmin('logo')">✎ PFP</button>
         </div>
         <div class="ist-pill glass-strong">
           <span style="font-size:0.72rem; color:var(--text-muted);">Vrindavan Live Time (IST)</span>
@@ -608,27 +606,6 @@
         </div>
       </div>
       <div class="aarti-grid" id="aartiGrid"></div>
-    </section>
-
-    <!-- DARSHAN GALLERY -->
-    <section id="darshan">
-      <div class="sec-head">
-        <div>
-          <h3>Aaj Ka Shringar &amp; Gallery</h3>
-          <p>HD download ya WhatsApp share karein <span id="syncStatus" class="sync-badge" style="margin-left:4px;">Local Mode</span></p>
-        </div>
-        <button class="btn btn-glass" style="padding:8px 14px; font-size:0.78rem;" onclick="openAdmin('upload')">＋ Photo Upload</button>
-      </div>
-
-      <div class="filter-row" id="filterRow">
-        <button class="chip active" onclick="filterGallery('All', this)">Sabhi</button>
-        <button class="chip" onclick="filterGallery('Shringar', this)">Shringar</button>
-        <button class="chip" onclick="filterGallery('Mangala', this)">Mangala</button>
-        <button class="chip" onclick="filterGallery('Phool Bangla', this)">Phool Bangla</button>
-        <button class="chip" onclick="filterGallery('Wallpaper', this)">Wallpapers</button>
-      </div>
-
-      <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
     <!-- 108 NAAM JAP MALA (CENTERED) -->
@@ -766,9 +743,8 @@
   <nav class="ios-dock glass-strong">
     <a href="#top"><span>🏠</span>Home</a>
     <a href="#reels"><span>🎬</span>Reels</a>
-    <a href="#darshan"><span>🌸</span>Darshan</a>
     <a href="#bhakti"><span>📿</span>Mala</a>
-    <button onclick="openAdmin('upload')"><span>🔒</span>Admin</button>
+    <button onclick="openAdmin('reels')"><span>🔒</span>Admin</button>
   </nav>
 
   <!-- ADMIN MODAL -->
@@ -789,34 +765,9 @@
 
       <div id="adminUnlockedArea" style="display:none;">
         <div class="tab-bar">
-          <button id="tabUpload" class="active" onclick="switchAdminTab('upload')">📸 Photo</button>
-          <button id="tabReels" onclick="switchAdminTab('reels')">🎬 Reel/Short</button>
+          <button id="tabReels" class="active" onclick="switchAdminTab('reels')">🎬 Reel/Short</button>
           <button id="tabSync" onclick="switchAdminTab('sync')">🔄 Auto-Sync</button>
-          <button id="tabLogo" onclick="switchAdminTab('logo')">🖼️ Logo</button>
         </div>
-
-        <!-- TAB 1: PHOTO UPLOAD -->
-        <div id="adminUploadPane">
-          <div class="form-group">
-            <label>Photo Chunein (Auto-compressed HD JPEG)</label>
-            <input type="file" id="darshanFile" accept="image/*" class="glass-input" />
-          </div>
-          <div class="form-group">
-            <label>Darshan Title</label>
-            <input type="text" id="darshanTitle" class="glass-input" placeholder="e.g. Aaj ka Mangala Shringar Darshan" />
-          </div>
-          <div class="form-group">
-            <label>Category</label>
-            <select id="darshanCat" class="glass-input">
-              <option value="Shringar">Shringar</option>
-              <option value="Mangala">Mangala</option>
-              <option value="Phool Bangla">Phool Bangla</option>
-              <option value="Wallpaper">Wallpaper</option>
-            </select>
-          </div>
-          <button class="btn btn-primary" id="publishBtn" style="width:100%;" onclick="publishDarshan()">Publish Darshan 🌸</button>
-        </div>
-
         <!-- TAB 2: ADD YOUTUBE SHORT / INSTAGRAM REEL -->
         <div id="adminReelsPane" style="display:none;">
           <p style="font-size:0.77rem; color:var(--text-muted); margin-bottom:10px;">
@@ -847,25 +798,6 @@
             <input type="url" id="igFeedUrlInput" class="glass-input" placeholder="https://feeds.behold.so/..." />
           </div>
           <button class="btn btn-primary" style="width:100%;" onclick="saveAutoSyncConfig()">Save &amp; Sync Now 🔄</button>
-        </div>
-
-        <!-- TAB 4: LOGO -->
-        <div id="adminLogoPane" style="display:none;">
-          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:10px;">
-            Aapka default logo <strong>logo.jpg</strong> already set hai. Yahan se local preview ke liye change kar sakte hain:
-          </p>
-          <div class="form-group">
-            <label>Phone/Laptop se Naya Logo Chunein</label>
-            <input type="file" id="logoFile" accept="image/*" class="glass-input" onchange="handleLogoUpload(event)" />
-          </div>
-          <div class="form-group">
-            <label>Ya Direct Image URL Paste Karein</label>
-            <input type="url" id="logoUrlInput" class="glass-input" placeholder="https://..." />
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-primary" style="flex:1;" onclick="saveLogoUrl()">Save Logo</button>
-            <button class="btn btn-glass" onclick="resetLogo()">Reset</button>
-          </div>
         </div>
       </div>
     </div>
@@ -1375,162 +1307,6 @@
     }
 
     /* =========================================
-       DARSHAN GALLERY
-       ========================================= */
-    function makeArtCard(title, subtitle, c1, c2) {
-      return "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
-          <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-          <rect width="600" height="750" fill="url(#bg)"/>
-          <circle cx="300" cy="290" r="140" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
-          <text x="300" y="305" text-anchor="middle" fill="#FEF3C7" font-family="Georgia,serif" font-size="68">🙏</text>
-          <text x="300" y="510" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-size="34" font-weight="bold">${title}</text>
-          <text x="300" y="555" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-family="sans-serif" font-size="22">${subtitle}</text>
-          <text x="300" y="690" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-family="sans-serif" font-size="18">@radha_raman_juu.darshan</text>
-        </svg>
-      `);
-    }
-
-    const DEFAULT_GALLERY = [
-      { id: 1, title: 'Pratah Shringar Darshan', cat: 'Shringar', date: 'Aaj • Vrindavan', img: 'logo.jpg' },
-      { id: 2, title: 'Mangala Aarti Darshan', cat: 'Mangala', date: 'Subah • Vrindavan', img: makeArtCard('Mangala Darshan', 'Pratah Kalin Aarti', '#0F4C81', '#1E1B4B') },
-      { id: 3, title: 'Divya Phool Bangla', cat: 'Phool Bangla', date: 'Utsav Special', img: makeArtCard('Phool Bangla', 'Vrindavan Dham', '#BE185D', '#701A75') },
-      { id: 4, title: 'HD Mobile Wallpaper', cat: 'Wallpaper', date: '4K Bhakti Wallpaper', img: makeArtCard('Radhe Radhe', 'Shri Radha Raman Juu', '#0D9488', '#0F172A') }
-    ];
-
-    let galleryItems = store.get('rr_gallery', DEFAULT_GALLERY);
-    let activeFilter = 'All';
-
-    async function loadLiveGallery() {
-      const badge = document.getElementById('syncStatus');
-      if (!sb) { badge.textContent = 'Local Mode'; renderGallery(); return; }
-      try {
-        const { data, error } = await sb.from('darshan').select('*').order('id', { ascending: false });
-        if (error) console.warn('darshan table check:', error.message);
-        if (!error && data) { badge.textContent = '🟢 Live Cloud'; if (data.length > 0) galleryItems = data; }
-      } catch (err) { console.warn('Supabase fetch failed:', err); }
-      renderGallery();
-    }
-
-    function renderGallery() {
-      const grid = document.getElementById('galleryGrid');
-      const items = activeFilter === 'All' ? galleryItems : galleryItems.filter(i => i.cat === activeFilter);
-      if (!items.length) {
-        grid.innerHTML = `<div class="glass" style="grid-column:1/-1; padding:22px; border-radius:18px; text-align:center;">Is category mein abhi koi darshan nahi hai.</div>`;
-        return;
-      }
-      grid.innerHTML = items.map(item => `
-        <article class="darshan-card glass">
-          <div class="darshan-img-wrap" onclick="openLightbox(${item.id})">
-            <img src="${item.img}" alt="${item.title}" loading="lazy" />
-            <span class="cat-pill">${item.cat}</span>
-          </div>
-          <div class="darshan-body">
-            <h4>${item.title}</h4>
-            <small>${item.date}</small>
-            <div class="card-actions">
-              <button class="mini-btn" onclick="downloadImage(${item.id})">⬇️ HD</button>
-              <button class="mini-btn" onclick="shareWhatsApp('${item.title.replace(/'/g, '')}')">📲 Share</button>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function filterGallery(cat, btn) {
-      activeFilter = cat;
-      document.querySelectorAll('#filterRow .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderGallery();
-    }
-
-    function compressToBlob(file, maxW, quality) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = e => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            canvas.toBlob(blob => resolve({ blob, dataUrl: canvas.toDataURL('image/jpeg', quality) }), 'image/jpeg', quality);
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function publishDarshan() {
-      const fileInput = document.getElementById('darshanFile');
-      const title = document.getElementById('darshanTitle').value.trim() || 'Nitya Shringar Darshan';
-      const cat = document.getElementById('darshanCat').value;
-      const btn = document.getElementById('publishBtn');
-
-      if (!fileInput.files || !fileInput.files[0]) return showToast('Pehle koi photo select karein 📸');
-      btn.disabled = true; btn.textContent = 'Uploading... ⏳';
-
-      try {
-        const { blob, dataUrl } = await compressToBlob(fileInput.files[0], 1080, 0.82);
-        const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' • Vrindavan';
-
-        if (sb) {
-          const fileName = `darshan-${Date.now()}.jpg`;
-          const { error: upErr } = await sb.storage.from('darshan-photos').upload(fileName, blob, { contentType: 'image/jpeg' });
-          if (upErr) throw upErr;
-          const { data: urlData } = sb.storage.from('darshan-photos').getPublicUrl(fileName);
-          const { error: dbErr } = await sb.from('darshan').insert([{ title, cat, date: dateStr, img: urlData.publicUrl }]);
-          if (dbErr) throw dbErr;
-          await loadLiveGallery();
-          showToast('Live Cloud par Darshan publish ho gaya! 🌸');
-        } else {
-          galleryItems.unshift({ id: Date.now(), title, cat, date: dateStr, img: dataUrl });
-          store.set('rr_gallery', galleryItems);
-          renderGallery();
-          showToast('Darshan gallery mein add ho gaya! 🌸');
-        }
-        closeModal('adminModal');
-        fileInput.value = '';
-        document.getElementById('darshanTitle').value = '';
-        burstPetals(12);
-      } catch (err) {
-        console.error(err);
-        showToast('Upload error: Supabase keys ya Storage policy check karein.');
-      } finally {
-        btn.disabled = false; btn.textContent = 'Publish Darshan 🌸';
-      }
-    }
-
-    function downloadImage(id) {
-      const item = galleryItems.find(i => i.id === id);
-      if (!item) return;
-      const a = document.createElement('a');
-      a.href = item.img; a.target = '_blank';
-      a.download = `${item.title.replace(/\s+/g, '-').toLowerCase()}.jpg`;
-      document.body.appendChild(a); a.click(); a.remove();
-      showToast('Wallpaper download ho raha hai ⬇️');
-    }
-
-    function shareWhatsApp(title) {
-      const text = `🌸 ${title} - Shri Radha Raman Juu ke Nitya Darshan karein!\nWhatsApp Channel: https://whatsapp.com/channel/0029VbCQFTNIHphEk5ZjUz2J`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    }
-
-    function openLightbox(id) {
-      const item = galleryItems.find(i => i.id === id);
-      if (!item) return;
-      document.getElementById('lbTitle').textContent = item.title;
-      document.getElementById('lbImg').src = item.img;
-      document.getElementById('lbDownload').onclick = () => downloadImage(id);
-      document.getElementById('lbShare').onclick = () => shareWhatsApp(item.title);
-      document.getElementById('lightboxModal').classList.add('open');
-    }
-
-    /* =========================================
        108 MALA
        ========================================= */
     let malaBeads = store.get('rr_mala_beads', 0);
@@ -1587,11 +1363,11 @@
       if (isAdminUnlocked) {
         document.getElementById('adminLockScreen').style.display = 'none';
         document.getElementById('adminUnlockedArea').style.display = 'block';
-        switchAdminTab(tab || 'upload');
+        switchAdminTab(tab || 'reels');
       } else {
         document.getElementById('adminLockScreen').style.display = 'block';
         document.getElementById('adminUnlockedArea').style.display = 'none';
-        window._pendingTab = tab || 'upload';
+        window._pendingTab = tab || 'reels';
         setTimeout(() => document.getElementById('adminPinInput').focus(), 120);
       }
     }
@@ -1619,25 +1395,6 @@
         document.getElementById(btnId).classList.toggle('active', k === tab);
         document.getElementById(paneId).style.display = k === tab ? 'block' : 'none';
       });
-    }
-
-    async function handleLogoUpload(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const { dataUrl } = await compressToBlob(file, 360, 0.85);
-      store.set('rr_logo', dataUrl); applyLogo(dataUrl);
-      showToast('Profile Photo / Logo update ho gaya ✨');
-    }
-
-    function saveLogoUrl() {
-      const url = document.getElementById('logoUrlInput').value.trim();
-      if (!url) return showToast('Valid URL daalein.');
-      store.set('rr_logo', url); applyLogo(url); closeModal('adminModal');
-      showToast('Logo URL save ho gaya ✨');
-    }
-
-    function resetLogo() {
-      try { localStorage.removeItem('rr_logo'); } catch {}
-      applyLogo('logo.jpg'); showToast('Default logo restore ho gaya.');
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1695,7 +1452,6 @@
       updateUtsavCountdown();
       renderTimings();
       loadSocialFeed();
-      loadLiveGallery();
       renderMala();
       updateClock();
       setInterval(() => { updateClock(); updateUtsavCountdown(); }, 1000);
