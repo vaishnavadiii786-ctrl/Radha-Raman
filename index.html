@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="logo.jpg" />
 
   <meta name="theme-color" content="#D97706" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <link rel="apple-touch-icon" href="logo.jpg" />
@@ -916,7 +916,7 @@
        ===================================================================== */
     const SUPABASE_URL       = 'https://yzddpzmjasobwjganhaf.supabase.co';      // Supabase -> Settings -> API -> URL
     const SUPABASE_KEY       = 'sb_publishable__ZuOGNi63dqO4GVagRoWvQ_WvyA4OxN'; // Supabase -> Settings -> API -> anon public
-    const ADMIN_PIN          = '2006';                   // Apna secret Admin PIN yahan badal lein
+    const ADMIN_PIN          = '1080';                   // Apna secret Admin PIN yahan badal lein
 
     // AUTO-SYNC: Apna YouTube Channel ID (UC...) aur Behold.so Insta Feed URL yahan daalein:
     const DEFAULT_YT_CHANNEL_ID = 'UCanhV7Nr8Lac_tkh_9GsKXg'; // e.g. 'UCxxxxxxxxxxxxxx' (YouTube Studio -> Customization -> Basic Info)
@@ -1101,56 +1101,14 @@
       const localReels = store.get('rr_local_reels', []);
       combined.push(...localReels);
 
-      // 2. Auto-fetch YouTube Shorts/Videos via multi-proxy XML RSS + guaranteed playlist fallback
+      // 2. YouTube Shorts & Videos feed (uses guaranteed UU uploads playlist + optional rss2json)
       let syncedCount = 0;
       let ytLoaded = 0;
       if (ytId && ytId.startsWith('UC')) {
         const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${ytId}`;
-        const xmlProxies = [
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
-          `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`,
-          `https://thingproxy.freeboard.io/fetch/${feedUrl}`
-        ];
-
-        for (const proxyUrl of xmlProxies) {
-          if (ytLoaded > 0) break;
-          try {
-            const res = await fetch(proxyUrl, { cache: 'no-store' });
-            if (!res.ok) continue;
-            const xmlText = await res.text();
-            if (!xmlText || !xmlText.includes('videoId')) continue;
-            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-            const entries = Array.from(doc.querySelectorAll('entry')).slice(0, 8);
-            entries.forEach(entry => {
-              const vidEl = entry.getElementsByTagName('yt:videoId')[0] || entry.getElementsByTagName('videoId')[0];
-              let vid = vidEl ? vidEl.textContent.trim() : null;
-              if (!vid) {
-                const idEl = entry.querySelector('id');
-                const m = idEl && idEl.textContent.match(/video:([A-Za-z0-9_-]{11})/);
-                if (m) vid = m[1];
-              }
-              const titleEl = entry.querySelector('title');
-              const pubEl = entry.querySelector('published');
-              if (vid) {
-                ytLoaded++;
-                combined.push({
-                  id: 'yt-' + vid,
-                  platform: 'YouTube',
-                  title: titleEl ? titleEl.textContent.trim() : 'Shri Radha Raman Juu Darshan',
-                  url: `https://www.youtube.com/shorts/${vid}`,
-                  embedId: vid,
-                  thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
-                  date: pubEl ? new Date(pubEl.textContent).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'YouTube'
-                });
-              }
-            });
-          } catch (e) { console.warn('YT XML proxy failed:', e); }
-        }
-
-        // Fallback 2: rss2json
-        if (ytLoaded === 0) {
-          try {
-            const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
+        try {
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
+          if (res.ok) {
             const json = await res.json();
             if (json.status === 'ok' && json.items) {
               json.items.slice(0, 8).forEach(item => {
@@ -1169,24 +1127,22 @@
                 }
               });
             }
-          } catch (e) { console.warn('YT rss2json failed:', e); }
-        }
+          }
+        } catch (_) {}
 
-        // Fallback 3: Guaranteed YouTube Auto-Uploads Playlist (UU...)
-        if (ytLoaded === 0) {
-          const uploadsList = 'UU' + ytId.slice(2);
-          combined.push({
-            id: 'yt-playlist-' + uploadsList,
-            platform: 'YouTube',
-            title: 'Latest Darshan Shorts & Videos (@radharamanjuu_official)',
-            url: `https://www.youtube.com/channel/${ytId}/shorts`,
-            embedId: 'PLAYLIST:' + uploadsList,
-            thumb: 'logo.jpg',
-            date: 'Auto-Updated'
-          });
-          ytLoaded = 1;
-        }
-        if (ytLoaded > 0) syncedCount++;
+        // Guaranteed YouTube Auto-Uploads Playlist (UU...) so Shorts/Videos always load cleanly on all browsers
+        const uploadsList = 'UU' + ytId.slice(2);
+        combined.push({
+          id: 'yt-playlist-' + uploadsList,
+          platform: 'YouTube',
+          title: 'Latest Darshan Shorts & Videos (@radharamanjuu_official)',
+          url: `https://www.youtube.com/channel/${ytId}/shorts`,
+          embedId: 'PLAYLIST:' + uploadsList,
+          thumb: 'logo.jpg',
+          date: 'Auto-Updated'
+        });
+        ytLoaded = 1;
+        syncedCount++;
       }
 
       // 3. Auto-fetch Instagram Reels via Behold.so JSON Feed
@@ -1463,6 +1419,7 @@
       if (!sb) { badge.textContent = 'Local Mode'; renderGallery(); return; }
       try {
         const { data, error } = await sb.from('darshan').select('*').order('id', { ascending: false });
+        if (error) console.warn('darshan table check:', error.message);
         if (!error && data) { badge.textContent = '🟢 Live Cloud'; if (data.length > 0) galleryItems = data; }
       } catch (err) { console.warn('Supabase fetch failed:', err); }
       renderGallery();
