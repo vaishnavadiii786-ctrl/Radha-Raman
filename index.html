@@ -506,7 +506,7 @@
       <a href="#reels">Reels &amp; Shorts</a>
       <a href="#timings">Timings</a>
       <a href="#darshan">Darshan</a>
-      <a href="#bhakti">Haziri &amp; Mala</a>
+      <a href="#bhakti">Naam Jap Mala</a>
       <a href="#guide">Guide</a>
     </nav>
 
@@ -526,7 +526,7 @@
           <span id="heroNextAarti">Next Aarti loading...</span>
         </div>
         <h2>Shri Radha Raman Lal Juu ke Nitya Darshan</h2>
-        <p>Vrindavan Dham ke prachin Shri Radha Raman Mandir ke daily shringar darshan, live Reels &amp; Shorts, aarti timings, 108 naam jap mala aur bhakt parivaar ka digital aangan.</p>
+        <p>Vrindavan Dham ke prachin Shri Radha Raman Mandir ke daily shringar darshan, live Reels &amp; Shorts, aarti timings, 108 naam jap mala aur nitya bhakti sangrah.</p>
         <div class="cta-row">
           <a href="#reels" class="btn btn-primary">🎬 Reels &amp; Shorts</a>
           <a href="#darshan" class="btn btn-glass">🌸 Aaj Ka Darshan</a>
@@ -631,24 +631,11 @@
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
-    <!-- DIGITAL HAZIRI (CLOUD SYNCED) & 108 NAAM JAP MALA -->
-    <section id="bhakti" class="split-grid">
-      <div class="panel glass">
-        <span style="font-size:0.74rem; font-weight:600; color:var(--accent); text-transform:uppercase;">Live Bhakt Wall <span id="haziriSyncDot"></span></span>
-        <h3 style="font-family:var(--font-display); font-size:1.4rem;">Apni Haziri Lagayein</h3>
-        <p style="font-size:0.83rem; color:var(--text-muted);">Aaj <strong id="haziriCount" style="color:var(--accent);">1,548</strong> bhakton ne Shri Radha Raman Ji ke charno mein haziri lagayi.</p>
-        <div class="haziri-input-row">
-          <input type="text" id="bhaktName" class="glass-input" placeholder="Aapka Naam, Shehar" maxlength="40" />
-        </div>
-        <button class="btn btn-primary" id="haziriBtn" onclick="markHaziri()">🙏 Radhe Radhe Bolein</button>
-        <div class="ticker-wrap">
-          <div class="ticker-track" id="bhaktTicker"></div>
-        </div>
-      </div>
-
-      <div class="panel glass">
-        <span style="font-size:0.74rem; font-weight:600; color:var(--accent); text-transform:uppercase;">108-Bead Digital Mala</span>
-        <h3 style="font-family:var(--font-display); font-size:1.4rem;">Radha Naam Jap Counter</h3>
+    <!-- 108 NAAM JAP MALA (CENTERED) -->
+    <section id="bhakti" style="display:flex; justify-content:center;">
+      <div class="panel glass" style="width:100%; max-width:520px; margin:0 auto;">
+        <span style="font-size:0.74rem; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:0.5px;">108-Bead Digital Mala</span>
+        <h3 style="font-family:var(--font-display); font-size:1.5rem;">Radha Naam Jap Counter</h3>
         <div class="mala-ring-box" onclick="incrementMala()" title="Tap or press Spacebar">
           <svg viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="8"></circle>
@@ -659,8 +646,8 @@
             <span class="mala-sub">/ 108 Manke</span>
           </div>
         </div>
-        <p style="font-size:0.82rem; color:var(--text-muted);">Poori Hui Malaye: <strong id="malaCompleted" style="color:var(--accent);">0</strong> • Tap karein</p>
-        <button class="mini-btn" style="max-width:120px; flex:none;" onclick="resetMala()">↺ Reset</button>
+        <p style="font-size:0.84rem; color:var(--text-muted);">Poori Hui Malaye: <strong id="malaCompleted" style="color:var(--accent);">0</strong> • Tap karein</p>
+        <button class="mini-btn" style="max-width:130px; flex:none;" onclick="resetMala()">↺ Reset</button>
       </div>
     </section>
 
@@ -1544,66 +1531,6 @@
     }
 
     /* =========================================
-       LIVE CLOUD DIGITAL HAZIRI (SUPABASE + LOCAL FALLBACK)
-       ========================================= */
-    let haziriCount = store.get('rr_haziri_count', 1548);
-    let bhakts = store.get('rr_bhakts', [
-      'Aditya, Vrindavan – Radhe Radhe 🙏',
-      'Priya, Delhi – Jai Shri Radha Raman 🌸',
-      'Rohan, Jaipur – Radhe Radhe ✨',
-      'Meera, Mathura – Shri Harivansh 🙏'
-    ]);
-
-    async function loadLiveHaziri() {
-      if (sb) {
-        try {
-          const { data, count, error } = await sb
-            .from('haziri')
-            .select('bhakt_name', { count: 'exact' })
-            .order('id', { ascending: false })
-            .limit(20);
-          if (!error) {
-            document.getElementById('haziriSyncDot').textContent = '• 🟢 Live';
-            haziriCount = 1548 + (count || 0);
-            if (data && data.length) {
-              bhakts = data.map(r => `${r.bhakt_name} – Radhe Radhe 🙏`);
-            }
-          }
-        } catch (e) { console.warn('Haziri cloud sync fallback:', e); }
-      }
-      renderHaziri();
-    }
-
-    function renderHaziri() {
-      document.getElementById('haziriCount').textContent = haziriCount.toLocaleString('en-IN');
-      document.getElementById('bhaktTicker').innerHTML = bhakts.map(b => `<span>🌸 ${b}</span>`).join('');
-    }
-
-    async function markHaziri() {
-      const input = document.getElementById('bhaktName');
-      const name = input.value.trim() || 'Ek Bhakt, Bharat';
-      const btn = document.getElementById('haziriBtn');
-      btn.disabled = true;
-
-      haziriCount++;
-      bhakts.unshift(`${name} – Radhe Radhe 🙏`);
-      if (bhakts.length > 20) bhakts.pop();
-      store.set('rr_haziri_count', haziriCount);
-      store.set('rr_bhakts', bhakts);
-      input.value = '';
-      renderHaziri();
-      burstPetals(14);
-      if (navigator.vibrate) navigator.vibrate(20);
-      showToast('Aapki Haziri lag gayi • Radhe Radhe 🙏');
-
-      if (sb) {
-        try { await sb.from('haziri').insert([{ bhakt_name: name }]); }
-        catch (e) { console.warn('Haziri insert failed:', e); }
-      }
-      btn.disabled = false;
-    }
-
-    /* =========================================
        108 MALA
        ========================================= */
     let malaBeads = store.get('rr_mala_beads', 0);
@@ -1769,7 +1696,6 @@
       renderTimings();
       loadSocialFeed();
       loadLiveGallery();
-      loadLiveHaziri();
       renderMala();
       updateClock();
       setInterval(() => { updateClock(); updateUtsavCountdown(); }, 1000);
