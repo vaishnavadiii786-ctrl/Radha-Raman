@@ -281,7 +281,12 @@
     /* REELS & SHORTS LIVE FEED CAROUSEL */
     .reels-strip {
       display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: stretch;
       gap: 14px;
+      width: 100%;
       overflow-x: auto;
       padding: 4px 2px 12px;
       scroll-snap-type: x mandatory;
@@ -289,6 +294,8 @@
     }
     .reel-card {
       flex: 0 0 245px;
+      min-width: 245px;
+      max-width: 265px;
       scroll-snap-align: start;
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -907,9 +914,9 @@
     /* =====================================================================
        ⚙️ CONFIGURATION (YAHAN APNI KEYS DAALEIN — SAB AUTO-SYNC HO JAYEGA)
        ===================================================================== */
-    const SUPABASE_URL       = 'YOUR_SUPABASE_URL';      // Supabase -> Settings -> API -> URL
-    const SUPABASE_KEY       = 'YOUR_SUPABASE_ANON_KEY'; // Supabase -> Settings -> API -> anon public
-    const ADMIN_PIN          = '1080';                   // Apna secret Admin PIN yahan badal lein
+    const SUPABASE_URL       = 'https://yzddpzmjasobwjganhaf.supabase.co';      // Supabase -> Settings -> API -> URL
+    const SUPABASE_KEY       = 'sb_publishable__ZuOGNi63dqO4GVagRoWvQ_WvyA4OxN'; // Supabase -> Settings -> API -> anon public
+    const ADMIN_PIN          = '2006';                   // Apna secret Admin PIN yahan badal lein
 
     // AUTO-SYNC: Apna YouTube Channel ID (UC...) aur Behold.so Insta Feed URL yahan daalein:
     const DEFAULT_YT_CHANNEL_ID = 'UCanhV7Nr8Lac_tkh_9GsKXg'; // e.g. 'UCxxxxxxxxxxxxxx' (YouTube Studio -> Customization -> Basic Info)
@@ -1062,8 +1069,8 @@
 
     async function loadSocialFeed() {
       const badge = document.getElementById('feedSyncBadge');
-      const ytId = store.get('rr_yt_channel_id', DEFAULT_YT_CHANNEL_ID);
-      const igFeed = store.get('rr_ig_feed_url', DEFAULT_IG_FEED_URL);
+      const ytId = store.get('rr_yt_channel_id', '') || DEFAULT_YT_CHANNEL_ID;
+      const igFeed = store.get('rr_ig_feed_url', '') || DEFAULT_IG_FEED_URL;
 
       // Populate admin inputs
       const ytIn = document.getElementById('ytChannelIdInput');
@@ -1094,31 +1101,92 @@
       const localReels = store.get('rr_local_reels', []);
       combined.push(...localReels);
 
-      // 2. Auto-fetch YouTube Shorts/Videos via official YouTube RSS + rss2json
+      // 2. Auto-fetch YouTube Shorts/Videos via multi-proxy XML RSS + guaranteed playlist fallback
       let syncedCount = 0;
+      let ytLoaded = 0;
       if (ytId && ytId.startsWith('UC')) {
-        try {
-          const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${ytId}`);
-          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-          const json = await res.json();
-          if (json.status === 'ok' && json.items) {
-            syncedCount++;
-            json.items.slice(0, 8).forEach(item => {
-              const vid = parseYouTubeId(item.link);
+        const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${ytId}`;
+        const xmlProxies = [
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`,
+          `https://thingproxy.freeboard.io/fetch/${feedUrl}`
+        ];
+
+        for (const proxyUrl of xmlProxies) {
+          if (ytLoaded > 0) break;
+          try {
+            const res = await fetch(proxyUrl, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const xmlText = await res.text();
+            if (!xmlText || !xmlText.includes('videoId')) continue;
+            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+            const entries = Array.from(doc.querySelectorAll('entry')).slice(0, 8);
+            entries.forEach(entry => {
+              const vidEl = entry.getElementsByTagName('yt:videoId')[0] || entry.getElementsByTagName('videoId')[0];
+              let vid = vidEl ? vidEl.textContent.trim() : null;
+              if (!vid) {
+                const idEl = entry.querySelector('id');
+                const m = idEl && idEl.textContent.match(/video:([A-Za-z0-9_-]{11})/);
+                if (m) vid = m[1];
+              }
+              const titleEl = entry.querySelector('title');
+              const pubEl = entry.querySelector('published');
               if (vid) {
+                ytLoaded++;
                 combined.push({
                   id: 'yt-' + vid,
                   platform: 'YouTube',
-                  title: item.title,
-                  url: item.link,
+                  title: titleEl ? titleEl.textContent.trim() : 'Shri Radha Raman Juu Darshan',
+                  url: `https://www.youtube.com/shorts/${vid}`,
                   embedId: vid,
                   thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
-                  date: new Date(item.pubDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+                  date: pubEl ? new Date(pubEl.textContent).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'YouTube'
                 });
               }
             });
-          }
-        } catch (e) { console.warn('YT RSS sync error:', e); }
+          } catch (e) { console.warn('YT XML proxy failed:', e); }
+        }
+
+        // Fallback 2: rss2json
+        if (ytLoaded === 0) {
+          try {
+            const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
+            const json = await res.json();
+            if (json.status === 'ok' && json.items) {
+              json.items.slice(0, 8).forEach(item => {
+                const vid = parseYouTubeId(item.link);
+                if (vid) {
+                  ytLoaded++;
+                  combined.push({
+                    id: 'yt-' + vid,
+                    platform: 'YouTube',
+                    title: item.title,
+                    url: item.link,
+                    embedId: vid,
+                    thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+                    date: new Date(item.pubDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+                  });
+                }
+              });
+            }
+          } catch (e) { console.warn('YT rss2json failed:', e); }
+        }
+
+        // Fallback 3: Guaranteed YouTube Auto-Uploads Playlist (UU...)
+        if (ytLoaded === 0) {
+          const uploadsList = 'UU' + ytId.slice(2);
+          combined.push({
+            id: 'yt-playlist-' + uploadsList,
+            platform: 'YouTube',
+            title: 'Latest Darshan Shorts & Videos (@radharamanjuu_official)',
+            url: `https://www.youtube.com/channel/${ytId}/shorts`,
+            embedId: 'PLAYLIST:' + uploadsList,
+            thumb: 'logo.jpg',
+            date: 'Auto-Updated'
+          });
+          ytLoaded = 1;
+        }
+        if (ytLoaded > 0) syncedCount++;
       }
 
       // 3. Auto-fetch Instagram Reels via Behold.so JSON Feed
@@ -1232,7 +1300,10 @@
       if (!item) return;
       const slot = document.getElementById(`reel-slot-${idx}`);
       if (item.platform === 'YouTube' && item.embedId) {
-        slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${item.embedId}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+        const src = item.embedId.startsWith('PLAYLIST:')
+          ? `https://www.youtube.com/embed/videoseries?list=${item.embedId.replace('PLAYLIST:', '')}&autoplay=1&rel=0`
+          : `https://www.youtube.com/embed/${item.embedId}?autoplay=1&rel=0`;
+        slot.innerHTML = `<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
       } else if (item.platform === 'Instagram' && item.embedId) {
         slot.innerHTML = `<iframe src="https://www.instagram.com/reel/${item.embedId}/embed" allowtransparency="true" allowfullscreen></iframe>`;
       } else {
